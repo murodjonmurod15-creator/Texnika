@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+<h1>Bosh sahifa <a href="{% url 'register' %}">Ro'yxatdan o'tish</a> <a href="{% url 'login' %}">Kirish</a> {{user}} </h1>
+
+<div class="hero-section__search">
+          <form class="form" action="#" method="get">
+            <div class="form__field">
+              <label for="formInput#search">Search Films </label>
+              <input class="input input--text" id="formInput#search" type="text" name="text"
+                placeholder="Search by film name" />
+            </div>
+
+            <input class="btn btn--sub btn--lg" type="submit" value="Search" />
+          </form>
+        </div>
+
+<a href="{% url 'texnikani_korish' %}">Karzinka</a>
+
+{% for texnika in texnikalar %}
+<div>
+    Texnika nomi: {{texnika.name}}
+    <br>
+    Texnika haqida: {{texnika.about}}
+    <br>
+    Narxi: {{texnika.price}}
+    <br>
+    Texnika rasmi: <img width="90" src="{{texnika.image.url}}">
+    <br>
+    <a href="{% url 'texnikaga_qoshish' category_id=texnika.id %}">Karzinkaga qo'shish</a>
+    <br>
+</div>
+{% endfor %}
+</body>
+</html>

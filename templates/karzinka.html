@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Karzinka
+<a href="{% url 'home' %}">Bosh sahifa</a>
+</h1>
+
+{% for karzinka in karzinkalar %}
+<div>
+    Maishiy texnika: {{karzinka.category}}
+    <br>
+    Maishiy texnika narxi: {{karzinka.category.price}} so'm
+    <br>
+    Zakaz soni: {{karzinka.count}}
+    <br>
+    Buyurtma qilingan vaqt: {{karzinka.created}}
+    <br>
+    Umumiy summa: {{karzinka.umumiysumma}} so'm
+    <br>
+    <a href="{% url 'delete-texnika' texnika_id=karzinka.id %}">O'chirish</a>
+</div>
+<a href="{% url 'addorder' %}">add order</a>
+
+{% endfor %}
+
+
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<h1>Form</h1>
+<a href="{% url 'home' %}">Bosh sahifa</a>
+
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+     {{form}}
+
+    <button type="submit">Qo'shish</button>
+</form>
+
+</body>
+</html>
